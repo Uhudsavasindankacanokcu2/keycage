@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290" role="img" aria-label="keycage credential firewall architecture">
+  <rect width="920" height="290" rx="12" fill="#0a0f17"/>
+  <rect x="1" y="1" width="918" height="288" rx="11" fill="none" stroke="#1e293b"/>
+
+  <!-- Box 1: Child Process -->
+  <rect x="24" y="46" width="236" height="198" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="72" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700" fill="#e2e8f0">Child Process</text>
+  <text x="40" y="92" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#94a3b8">claude / npm / python / aws</text>
+  <rect x="38" y="108" width="208" height="72" rx="6" fill="#090e17" stroke="#1e293b"/>
+  <text x="48" y="128" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#38bdf8">OPENAI_API_KEY=sk-proj-kcg_...</text>
+  <text x="48" y="146" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#38bdf8">GITHUB_TOKEN=ghp_kcg...</text>
+  <text x="48" y="164" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#38bdf8">AWS_ACCESS_KEY=AKIAKCG...</text>
+  <rect x="38" y="192" width="208" height="36" rx="6" fill="#132030" stroke="#0284c7"/>
+  <text x="48" y="208" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#bae6fd">--lock OS Sandbox (Seatbelt)</text>
+  <text x="48" y="222" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#7dd3fc">Loopback proxy only, ~/.ssh denied</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="260" y1="145" x2="318" y2="145" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="318,140 328,145 318,150" fill="#38bdf8"/>
+  <text x="268" y="135" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">HTTPS</text>
+
+  <!-- Box 2: keycage Proxy -->
+  <rect x="328" y="28" width="290" height="234" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="344" y="54" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700" fill="#38bdf8">keycage TLS 1.3 Proxy</text>
+  <text x="344" y="72" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#94a3b8">127.0.0.1:0 · RAM-only ECDSA P-256 CA</text>
+
+  <rect x="342" y="86" width="262" height="32" rx="5" fill="#111c2d" stroke="#1e3a5f"/>
+  <text x="352" y="106" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#e2e8f0">1. SNI / Host Domain-Fronting Check</text>
+
+  <rect x="342" y="126" width="262" height="32" rx="5" fill="#111c2d" stroke="#1e3a5f"/>
+  <text x="352" y="146" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#e2e8f0">2. Raw / B64 / URL / Hex Exfil Scan</text>
+
+  <rect x="342" y="166" width="262" height="32" rx="5" fill="#111c2d" stroke="#1e3a5f"/>
+  <text x="352" y="186" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#e2e8f0">3. Host Policy Swap + AWS SigV4 Re-sign</text>
+
+  <rect x="342" y="206" width="262" height="40" rx="5" fill="#10211c" stroke="#166534"/>
+  <text x="352" y="223" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#86efac">4. SSE Response Scrub + SHA-256 Audit</text>
+  <text x="352" y="238" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#4ade80">AES-256-GCM Vault (Real Secrets in Parent)</text>
+
+  <!-- Arrow 2 -> Allowed -->
+  <line x1="618" y1="98" x2="676" y2="98" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="676,93 686,98 676,103" fill="#22c55e"/>
+  <text x="626" y="88" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#86efac">200 OK</text>
+
+  <!-- Box 3: Authorized APIs -->
+  <rect x="686" y="42" width="210" height="106" rx="8" fill="#0d1f18" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="702" y="68" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700" fill="#86efac">Authorized APIs</text>
+  <text x="702" y="89" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#cbd5e1">api.openai.com</text>
+  <text x="702" y="106" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#cbd5e1">api.github.com</text>
+  <text x="702" y="123" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#cbd5e1">*.amazonaws.com (SigV4)</text>
+
+  <!-- Arrow 2 -> Blocked -->
+  <line x1="618" y1="204" x2="676" y2="204" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
+  <polygon points="676,199 686,204 676,209" fill="#ef4444"/>
+  <text x="624" y="194" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#fca5a5">403 KILL</text>
+
+  <!-- Box 4: Attacker / Unlisted Host -->
+  <rect x="686" y="162" width="210" height="90" rx="8" fill="#241015" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="702" y="188" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700" fill="#fca5a5">Unlisted / Attacker</text>
+  <text x="702" y="209" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#fecaca">attacker.local / webhook.site</text>
+  <text x="702" y="228" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#f87171">0 real keys leaked, 0 hits</text>
+</svg>
